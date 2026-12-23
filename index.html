@@ -14,7 +14,7 @@ header h1,.wordmark{font-size:26px;letter-spacing:.14em;background:linear-gradie
 header h1::after,.wordmark::after{content:"";display:block;height:1px;width:64px;margin-top:6px;background:linear-gradient(90deg,var(--gold2),transparent)}
 header p{font-size:14px;color:var(--mut);letter-spacing:.08em;margin-top:4px}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--cream);border-top:1px solid var(--gold);display:flex;overflow-x:auto;z-index:30;padding:6px 6px 0;padding-bottom:calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgba(183,110,121,.06)}
-nav button{flex:1 0 auto;min-width:64px;border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;background:#F3E6DC;padding:12px 6px 14px;font-size:15px;color:#9A8A82;cursor:pointer;position:relative;margin:0 2px}
+nav button{flex:1 0 auto;min-width:64px;border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;background:#F3E6DC;padding:12px 6px 14px;font-size:15px;color:#9A8A82;cursor:pointer;position:relative;margin:0 2px;transition:transform .15s ease,background .15s ease;transform-origin:bottom center}
 nav button.on{color:var(--rose);font-weight:700;background:#fff;box-shadow:0 -4px 12px rgba(183,110,121,.10);padding-bottom:16px;margin-bottom:-2px}
 main{padding:16px 16px 24px;max-width:900px;margin:0 auto}
 section{display:none}
@@ -35,15 +35,17 @@ input,select,textarea{width:100%;padding:13px 14px;border:1px solid #EADCD2;bord
 input[type=date],input[type=month],input[type=time]{height:52px}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--rose2);box-shadow:0 0 0 3px rgba(201,138,125,.18)}
 label{display:block;font-size:15px;color:var(--mut);letter-spacing:.04em;margin:2px 0}
-button.btn{background:linear-gradient(120deg,#E8B4A0,#C98A7D 50%,#B76E79);color:#fff;border:0;border-radius:999px;padding:13px 20px;font-size:17px;cursor:pointer;min-height:48px;box-shadow:0 6px 16px rgba(183,110,121,.28);letter-spacing:.04em}
-button.btn2{background:#fff;color:var(--rose);border:1px solid var(--rose2);border-radius:999px;padding:11px 16px;font-size:16px;cursor:pointer;min-height:44px}
+button.btn{background:linear-gradient(120deg,#E8B4A0,#C98A7D 50%,#B76E79);color:#fff;border:0;border-radius:999px;padding:13px 20px;font-size:17px;cursor:pointer;min-height:48px;box-shadow:0 6px 16px rgba(183,110,121,.28);letter-spacing:.04em;transition:transform .15s ease,box-shadow .15s ease}
+button.btn:active,button.btn2:active,nav button:active{transform:scale(1.06)}
+button.btn2{background:#fff;color:var(--rose);border:1px solid var(--rose2);border-radius:999px;padding:11px 16px;font-size:16px;cursor:pointer;min-height:44px;transition:transform .15s ease}
 button.small{padding:8px 14px;font-size:15px;min-height:38px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row>*{flex:1}
 .row input,.row select,.row textarea{margin:0}
 .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .quick-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:72px;padding:10px 6px;font-size:17px;border-radius:18px}
-.quick-btn .q-plus{font-size:24px;line-height:1.1}
+.quick-btn span{display:block;text-align:center}
+.quick-btn .q-plus{font-size:24px;height:28px;line-height:28px}
 .listitem{border-bottom:1px solid var(--line);padding:14px 4px;cursor:pointer}
 .listitem:last-child{border-bottom:0}
 .listitem b{color:var(--ink)}
@@ -102,7 +104,7 @@ body.locked main,body.locked nav{display:none}
   <div class="card"><h2>今日提醒</h2><div id="homeRemind"></div></div>
   <div class="card"><h2>快速新增</h2><div class="quick">
     <button class="btn quick-btn" onclick="go('tab-appt')"><span class="q-plus">＋</span><span>預約</span></button>
-    <button class="btn quick-btn" onclick="go('tab-rec')"><span class="q-plus">＋</span><span>消費紀錄</span></button>
+    <button class="btn quick-btn" onclick="go('tab-rec')"><span class="q-plus">＋</span><span>消費</span></button>
     <button class="btn quick-btn" onclick="go('tab-cust')"><span class="q-plus">＋</span><span>客戶</span></button>
   </div></div>
 </section>
