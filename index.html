@@ -102,7 +102,7 @@ body.locked main,body.locked nav{display:none}
   <div class="card"><h2>今日提醒</h2><div id="homeRemind"></div></div>
   <div class="card"><h2>快速新增</h2><div class="quick">
     <button class="btn quick-btn" onclick="go('tab-appt')"><span class="q-plus">＋</span><span>預約</span></button>
-    <button class="btn quick-btn" onclick="go('tab-rec')"><span class="q-plus">＋</span><span>服務紀錄</span></button>
+    <button class="btn quick-btn" onclick="go('tab-rec')"><span class="q-plus">＋</span><span>消費紀錄</span></button>
     <button class="btn quick-btn" onclick="go('tab-cust')"><span class="q-plus">＋</span><span>客戶</span></button>
   </div></div>
 </section>
@@ -139,7 +139,7 @@ body.locked main,body.locked nav{display:none}
     <div class="custpick-list hidden" id="a_cust_list"></div>
     <input type="hidden" id="a_cust" value="">
   </div>
-    <label>服務</label><select id="a_svc"></select>
+    <label>項目</label><select id="a_svc"></select>
     <label>時間</label><input id="a_time" type="time" value="11:00">
     <label>預計時長（分鐘）</label><input id="a_dur" type="number" value="60">
     <input id="a_note" placeholder="備註">
@@ -147,24 +147,10 @@ body.locked main,body.locked nav{display:none}
   </div>
 </section>
 
-<section id="tab-svc">
-  <h2>服務項目</h2>
-  <div class="row"><select id="svcCat" onchange="renderSvc()">
-    <option value="">全部</option><option value="nail">美甲</option><option value="lash">美睫</option>
-    <option value="facial">美容</option><option value="tattoo">紋繡</option></select>
-    <button class="btn2" onclick="showSvcForm()">＋新增項目</button></div>
-  <div class="card hidden" id="svcFormCard"><h3>新增 / 編輯服務</h3>
-    <input id="s_name" placeholder="名稱"><input id="s_price" type="number" placeholder="價格">
-    <input id="s_dur" type="number" placeholder="時長（分鐘）">
-    <label>分類</label><select id="s_cat"><option value="nail">美甲</option><option value="lash">美睫</option><option value="facial">美容</option><option value="tattoo">紋繡</option></select>
-    <div class="row"><button class="btn" onclick="saveSvc()">儲存</button><button class="btn2" onclick="hideSvcForm()">取消</button></div>
-  </div>
-  <div id="svcList"></div>
-</section>
 
 <section id="tab-rec">
-  <h2>服務紀錄</h2>
-  <div class="card"><h3 id="recFormTitle">新增紀錄</h3>
+  <h2>消費紀錄</h2>
+  <div class="card"><h3 id="recFormTitle">新增消費</h3>
     <label>日期</label><input id="r_date" type="date">
     <label>客戶</label><div class="custpick" data-pick="r">
     <div class="custpick-row"><input id="r_cust_input" type="text" placeholder="打名字任一字或電話搜尋…" autocomplete="off" inputmode="search" oninput="custPickInput('r')" onfocus="custPickRender('r')"><button type="button" class="btn2 small custpick-clear hidden" id="r_cust_clear" onclick="custPickClear('r')">× 清除</button></div>
@@ -177,7 +163,7 @@ body.locked main,body.locked nav{display:none}
     <input id="r_discVal" type="number" placeholder="折扣金額（例：300）或折數（例：9 = 9折）" oninput="updateBillTotals()">
     <input id="r_note" placeholder="備註（色號 / 款式 / 眉型 / 術後注意事項）">
     <div id="billTotals" style="background:var(--pink2);border-radius:10px;padding:10px;margin-bottom:10px"></div>
-    <div class="row"><button class="btn" id="recSaveBtn" onclick="saveBill()">新增紀錄</button><button class="btn2 hidden" id="recCancelBtn" onclick="cancelEditBill()">取消修改</button></div>
+    <div class="row"><button class="btn" id="recSaveBtn" onclick="saveBill()">新增消費</button><button class="btn2 hidden" id="recCancelBtn" onclick="cancelEditBill()">取消修改</button></div>
     <p class="mut">每項可分開選付款方式；折扣只折單次付費的項目。儲值扣款會扣儲值餘額；包堂扣堂會扣該項目的剩餘堂數；選產品會扣庫存。</p>
   </div>
   <div class="row"><input id="recSearch" placeholder="搜尋客戶 / 項目" oninput="renderRec()"><input id="recDate" type="date" onchange="renderRec()"></div>
@@ -201,7 +187,7 @@ body.locked main,body.locked nav{display:none}
     <div class="custpick-list hidden" id="p_cust_list"></div>
     <input type="hidden" id="p_cust" value="">
   </div>
-    <label>服務項目</label><select id="p_svc"></select>
+    <label>項目</label><select id="p_svc"></select>
     <label>總堂數</label><input id="p_total" type="number" value="10">
     <label>到期日</label><input id="p_exp" type="date">
     <input id="p_price" type="number" placeholder="購買金額（可空白）">
@@ -209,6 +195,21 @@ body.locked main,body.locked nav{display:none}
   </div>
   <div class="card"><h3>儲值餘額一覽</h3><div id="topupList"></div></div>
   <div class="card"><h3>包堂一覽</h3><div id="pkgList"></div></div>
+</section>
+
+<section id="tab-svc">
+  <h2>項目</h2>
+  <div class="row"><select id="svcCat" onchange="renderSvc()">
+    <option value="">全部</option><option value="nail">美甲</option><option value="lash">美睫</option>
+    <option value="facial">美容</option><option value="tattoo">紋繡</option></select>
+    <button class="btn2" onclick="showSvcForm()">＋新增項目</button></div>
+  <div class="card hidden" id="svcFormCard"><h3>新增 / 編輯項目</h3>
+    <input id="s_name" placeholder="名稱"><input id="s_price" type="number" placeholder="價格">
+    <input id="s_dur" type="number" placeholder="時長（分鐘）">
+    <label>分類</label><select id="s_cat"><option value="nail">美甲</option><option value="lash">美睫</option><option value="facial">美容</option><option value="tattoo">紋繡</option></select>
+    <div class="row"><button class="btn" onclick="saveSvc()">儲存</button><button class="btn2" onclick="hideSvcForm()">取消</button></div>
+  </div>
+  <div id="svcList"></div>
 </section>
 
 <section id="tab-inv">
@@ -240,13 +241,13 @@ body.locked main,body.locked nav{display:none}
   </div>
   <div class="card"><h3>近 12 個月營收</h3><div id="chart"></div></div>
   <div class="card"><h3>本月依類別</h3><div id="catStats"></div></div>
-  <div class="card"><h3>本月服務排行</h3><div id="topSvc"></div></div>
+  <div class="card"><h3>本月項目排行</h3><div id="topSvc"></div></div>
 </section>
 
 <section id="tab-remind">
   <h2>提醒</h2>
   <div class="card"><h3>生日（未來 30 天）</h3><div id="remBirth"></div></div>
-  <div class="card"><h3>回訪提醒（上次服務後 21–28 天）</h3><div id="remVisit"></div></div>
+  <div class="card"><h3>回訪提醒（上次消費後 21–28 天）</h3><div id="remVisit"></div></div>
   <div class="card"><h3>包堂快到期 / 儲值快用完</h3><div id="remPkg"></div></div>
   <div class="card"><h3>低庫存</h3><div id="remStock"></div></div>
 </section>
@@ -262,7 +263,7 @@ body.locked main,body.locked nav{display:none}
     <label>匯入備份</label><input id="importFile" type="file" accept=".json">
     <button class="btn2" onclick="importJSON()">匯入備份還原</button>
     <button class="btn2" onclick="resetSeed()" style="color:var(--bad);border-color:var(--bad)">重置回匯入資料（只清這台裝置）</button>
-    <p class="mut">「匯出最新版 HTML」會把目前全部資料（客戶、紀錄、預約、儲值、包堂、照片、庫存）嵌回檔案，下載後重新上傳到 Google Drive 覆蓋舊檔即可。</p>
+    <p class="mut">「匯出最新版 HTML」會把目前全部資料（客戶、消費、預約、儲值、包堂、照片、庫存）嵌回檔案，下載後重新上傳到 Google Drive 覆蓋舊檔即可。</p>
   </div>
   <div class="card"><h3>照片</h3><p class="mut">在客戶檔案裡可上傳服務前後照片，會自動壓縮成小圖（最長邊 ≤800px），存在瀏覽器資料裡。照片一多可能佔滿瀏覽器空間，請定期匯出備份。</p></div>
 </section>
@@ -272,8 +273,9 @@ body.locked main,body.locked nav{display:none}
   <button data-tab="tab-cust" onclick="go('tab-cust')">客戶</button>
   <button data-tab="tab-appt" onclick="go('tab-appt')">預約</button>
   <button data-tab="tab-svc" onclick="go('tab-svc')">服務</button>
-  <button data-tab="tab-rec" onclick="go('tab-rec')">紀錄</button>
+  <button data-tab="tab-rec" onclick="go('tab-rec')">消費</button>
   <button data-tab="tab-topup" onclick="go('tab-topup')">儲值</button>
+  <button data-tab="tab-svc" onclick="go('tab-svc')">項目</button>
   <button data-tab="tab-inv" onclick="go('tab-inv')">庫存</button>
   <button data-tab="tab-stats" onclick="go('tab-stats')">統計</button>
   <button data-tab="tab-remind" onclick="go('tab-remind')">提醒</button>
@@ -402,7 +404,7 @@ function renderHome(){const t=todayStr(),m=ym(t);$('todayLine').textContent='・
 function remindItems(){const out=[];const now=new Date();const soon=new Date(now.getTime()+30*864e5);
   S.customers.forEach(c=>{if(!c.birth||c.birth.startsWith('1911'))return;const parts=c.birth.split('/');if(parts.length<3)return;const mm=parseInt(parts[1],10),dd=parseInt(parts[2],10);if(!mm||!dd)return;const md=new Date(now.getFullYear(),mm-1,dd);const md2=md<now?new Date(now.getFullYear()+1,mm-1,dd):md;if(md2<=soon)out.push('生日：'+c.name+'（'+(md2.getMonth()+1)+'/'+md2.getDate()+'）');});
   const last={};S.tx.forEach(t=>{if(t[5]===0&&(!last[t[1]]||t[0]>last[t[1]]))last[t[1]]=t[0];});
-  Object.keys(last).forEach(cid=>{const d=new Date(last[cid]);const diff=Math.round((now-d)/864e5);if(diff>=21&&diff<=35)out.push('回訪：'+custName(cid)+' 上次服務 '+last[cid]+'（'+diff+' 天前）');});
+  Object.keys(last).forEach(cid=>{const d=new Date(last[cid]);const diff=Math.round((now-d)/864e5);if(diff>=21&&diff<=35)out.push('回訪：'+custName(cid)+' 上次消費 '+last[cid]+'（'+diff+' 天前）');});
   S.products.forEach(p=>{if(p.stock<=p.safe)out.push('低庫存：'+p.name+' 剩 '+p.stock+'（安全庫存 '+p.safe+'）');});
   S.pkgs.forEach(p=>{if(p.left>0&&p.exp){const dd=Math.round((new Date(p.exp)-now)/864e5);if(dd>=0&&dd<=30)out.push('包堂快到期：'+custName(p.cid)+' '+esc(p.svcName)+' 剩 '+p.left+' 堂，'+p.exp+' 到期');}});
   return out;}
@@ -434,7 +436,7 @@ function uploadPhoto(cid,kind,input){const f=input.files&&input.files[0];if(!f)r
 function renderAppt(){const d=$('apptDate').value||todayStr();$('apptDate').value=d;const list=S.appts.filter(a=>a.date===d).sort((a,b)=>a.time.localeCompare(b.time));
   $('apptList').innerHTML=list.length?list.map(a=>'<div class="listitem appt"><b>'+esc(a.time)+'</b> '+esc(custName(a.cid))+' — '+esc(a.svcName)+'（'+a.dur+' 分鐘）<br><span class="badge '+(a.status==='取消'?'cancel':a.status==='已完成'?'done':'')+'">'+esc(a.status)+'</span> '+esc(a.note||'')+'<br><button class="btn2 small" onclick="setApptStatus('+a.id+',\'已完成\')">完成</button> <button class="btn2 small" onclick="setApptStatus('+a.id+',\'取消\')">取消</button> <button class="btn2 small" onclick="setApptStatus('+a.id+',\'未到\')">未到</button></div>').join(''):'<p class="mut">這天沒有預約</p>';}
 function setApptStatus(id,st){const a=S.appts.find(x=>x.id===id);if(a){a.status=st;save();renderAppt();renderHome();}}
-function addAppt(){const cid=$('a_cust').value;const sv=svcByCode($('a_svc').value);if(!cid||!sv){alert('請選客戶和服務');return;}S.appts.push({id:S.seq++,date:$('apptDate').value||todayStr(),time:$('a_time').value,cid:cid,svcName:sv.name,dur:+$('a_dur').value||60,note:$('a_note').value.trim(),status:'已預約'});save();renderAppt();custPickReset('a');alert('已新增預約');}
+function addAppt(){const cid=$('a_cust').value;const sv=svcByCode($('a_svc').value);if(!cid||!sv){alert('請選客戶和項目');return;}S.appts.push({id:S.seq++,date:$('apptDate').value||todayStr(),time:$('a_time').value,cid:cid,svcName:sv.name,dur:+$('a_dur').value||60,note:$('a_note').value.trim(),status:'已預約'});save();renderAppt();custPickReset('a');alert('已新增預約');}
 function renderSvc(){const cat=$('svcCat').value;const list=S.services.filter(s=>!cat||s.cat===cat);
   $('svcList').innerHTML=['nail','lash','facial','tattoo'].filter(c=>!cat||c===cat).map(c=>{const items=list.filter(s=>s.cat===c);if(!items.length)return '';return '<div class="card"><h3>'+({nail:'美甲',lash:'美睫',facial:'美容',tattoo:'紋繡'})[c]+'</h3>'+items.map(s=>'<div class="listitem"><b>'+esc(s.name)+'</b>　'+money(s.price)+'　'+(s.dur||60)+' 分鐘<br><button class="btn2 small" onclick="editSvc(\''+s.code+'\')">編輯價格/時長</button></div>').join('')+'</div>';}).join('');}
 let editingSvc=null;
@@ -499,10 +501,10 @@ function saveBill(){const date=$('r_date').value||todayStr();const cid=$('r_cust
   const wasEdit=!!editingBill;
   if(wasEdit){reverseBill(editingBill);applyBill(date,cid,lines,c.disc,note,editingBill,dm,dv);}
   else{const billId='B'+String(S.seq++);applyBill(date,cid,lines,c.disc,note,billId,dm,dv);}
-  save();cancelEditBill();renderRec();renderTopup();renderInv();renderHome();alert(wasEdit?'已儲存修改':'已新增紀錄');}
-function cancelEditBill(){editingBill=null;billLines=[{item:'',amt:0,pay:'single'}];$('recFormTitle').textContent='新增紀錄';$('recSaveBtn').textContent='新增紀錄';$('recCancelBtn').classList.add('hidden');$('r_discMode').value='none';$('r_discVal').value='';$('r_note').value='';$('r_date').value=todayStr();custPickReset('r');renderBillLines();}
-function editBill(billKey){const rows=getBillRows(billKey);if(!rows.length)return;if(rows.some(t=>t[5]===1)){alert('支出紀錄請用刪除處理，不支援在此編輯');return;}const first=rows[0];
-  editingBill=billKey;$('recFormTitle').textContent='編輯紀錄';$('recSaveBtn').textContent='儲存修改';$('recCancelBtn').classList.remove('hidden');
+  save();cancelEditBill();renderRec();renderTopup();renderInv();renderHome();alert(wasEdit?'已儲存修改':'已新增消費');}
+function cancelEditBill(){editingBill=null;billLines=[{item:'',amt:0,pay:'single'}];$('recFormTitle').textContent='新增消費';$('recSaveBtn').textContent='新增消費';$('recCancelBtn').classList.add('hidden');$('r_discMode').value='none';$('r_discVal').value='';$('r_note').value='';$('r_date').value=todayStr();custPickReset('r');renderBillLines();}
+function editBill(billKey){const rows=getBillRows(billKey);if(!rows.length)return;if(rows.some(t=>t[5]===1)){alert('支出請用刪除處理，不支援在此編輯');return;}const first=rows[0];
+  editingBill=billKey;$('recFormTitle').textContent='編輯消費';$('recSaveBtn').textContent='儲存修改';$('recCancelBtn').classList.remove('hidden');
   $('r_date').value=first[0];custPickSet('r',first[1]);
   billLines=rows.filter(t=>t[3]!=='折扣').map(t=>({item:(svcByCode(t[2])?'S:':'P:')+t[2],amt:t[4],pay:t[8]||'single'}));
   const drow=rows.find(t=>t[3]==='折扣');
@@ -510,7 +512,7 @@ function editBill(billKey){const rows=getBillRows(billKey);if(!rows.length)retur
   else{$('r_discMode').value='none';$('r_discVal').value='';}
   $('r_note').value=(first[6]||'').replace(/【[^】]*】/g,'').trim();
   renderBillLines();go('tab-rec');window.scrollTo(0,0);}
-function deleteBill(billKey){const rows=getBillRows(billKey);if(!rows.length)return;const total=rows.reduce((s,t)=>s+t[4],0);if(!confirm('確定刪除這筆紀錄？'+rows[0][0]+' '+custName(rows[0][1])+' '+money(total)+'（會把扣的儲值、堂數、庫存還回去）'))return;reverseBill(billKey);save();renderRec();renderTopup();renderInv();renderHome();}
+function deleteBill(billKey){const rows=getBillRows(billKey);if(!rows.length)return;const total=rows.reduce((s,t)=>s+t[4],0);if(!confirm('確定刪除這筆消費？'+rows[0][0]+' '+custName(rows[0][1])+' '+money(total)+'（會把扣的儲值、堂數、庫存還回去）'))return;reverseBill(billKey);save();renderRec();renderTopup();renderInv();renderHome();}
 function renderRec(){const q=($('recSearch').value||'').trim();const d=$('recDate').value;
   const bills={};const order=[];
   S.tx.forEach((t,i)=>{const key=t[7]||('OLD'+i);if(!bills[key]){bills[key]={id:key,date:t[0],cid:t[1],lines:[]};order.push(key);}bills[key].lines.push(t);});
@@ -518,7 +520,7 @@ function renderRec(){const q=($('recSearch').value||'').trim();const d=$('recDat
   list.sort((a,b)=>b.date.localeCompare(a.date));
   $('recList').innerHTML=list.slice(0,100).map(b=>{const total=b.lines.reduce((s,t)=>s+t[4],0);const editable=b.lines.every(t=>t[5]===0);
     const linesHtml=b.lines.map(t=>'<div>'+esc(t[3])+' '+money(t[4])+(t[5]===1?'（支出）':'')+' <span class="tag">'+({single:'單次',topup:'儲值',pkg:'包堂'})[t[8]||'single']+'</span>'+(t[6]?'<br><span class="mut">'+esc(t[6])+'</span>':'')+'</div>').join('');
-    return '<div class="listitem"><b>'+esc(b.date)+' '+esc(custName(b.cid))+'</b>　合計 '+money(total)+'<br>'+linesHtml+'<div class="row" style="margin-top:6px">'+(editable?'<button class="btn2 small" onclick="editBill(\''+b.id+'\')">編輯</button>':'')+'<button class="btn2 small" onclick="deleteBill(\''+b.id+'\')">刪除</button></div></div>';}).join('')||'<p class="mut">沒有紀錄</p>';}
+    return '<div class="listitem"><b>'+esc(b.date)+' '+esc(custName(b.cid))+'</b>　合計 '+money(total)+'<br>'+linesHtml+'<div class="row" style="margin-top:6px">'+(editable?'<button class="btn2 small" onclick="editBill(\''+b.id+'\')">編輯</button>':'')+'<button class="btn2 small" onclick="deleteBill(\''+b.id+'\')">刪除</button></div></div>';}).join('')||'<p class="mut">沒有消費紀錄</p>';}
 function renderTopup(){const rows=S.customers.map(c=>({c:c,b:balance(c.id)})).filter(x=>x.b!==0).sort((a,b)=>b.b-a.b);
   $('topupList').innerHTML=rows.length?rows.map(x=>'<div class="listitem">'+esc(x.c.name)+'：'+money(x.b)+(x.b<500?' <span class="tag">快用完</span>':'')+'</div>').join(''):'<p class="mut">目前沒有儲值餘額（初始皆為 0）</p>';
   $('pkgList').innerHTML=S.pkgs.length?S.pkgs.map(p=>'<div class="listitem">'+esc(custName(p.cid))+' — '+esc(p.svcName)+'：剩 '+p.left+' / '+p.total+' 堂，到期 '+esc(p.exp||'—')+'</div>').join(''):'<p class="mut">目前沒有包堂</p>';}
@@ -528,7 +530,7 @@ function renderInv(){
   $('invList').innerHTML='<table><tr><th>商品</th><th>售價</th><th>進價</th><th>庫存</th><th></th></tr>'+S.products.map(p=>'<tr><td>'+esc(p.name)+'<br><span class="mut">'+esc(p.code)+'</span></td><td>'+money(p.sale)+'</td><td>'+money(p.cost)+'</td><td>'+p.stock+'</td><td><button class="btn2 small" onclick="adjustStock(\''+p.code+'\')">盤點</button></td></tr>').join('')+'</table>';
   const m=ym(todayStr());let cost=0,sale=0;S.invLog.forEach(l=>{if(l.date.slice(0,7)===m){if(l.kind==='in')cost+=l.qty*l.price;else sale+=l.qty*l.price;}});
   let prodSale=0;S.tx.forEach(t=>{if(t[0].slice(0,7)===m&&t[5]===0&&prodByCode(t[2]))prodSale+=t[4];});
-  $('invReport').innerHTML='<p>本月進貨成本：'+money(cost)+'<br>本月產品銷售（服務紀錄）：'+money(prodSale)+'<br>本月進銷存出庫金額：'+money(sale)+'</p><p class="mut">毛利約為產品銷售減進貨成本；舊資料無數量，無法回推歷史庫存，庫存一律從 0 開始盤點。</p>';}
+  $('invReport').innerHTML='<p>本月進貨成本：'+money(cost)+'<br>本月產品銷售（消費紀錄）：'+money(prodSale)+'<br>本月進銷存出庫金額：'+money(sale)+'</p><p class="mut">毛利約為產品銷售減進貨成本；舊資料無數量，無法回推歷史庫存，庫存一律從 0 開始盤點。</p>';}
 function adjustStock(code){const p=prodByCode(code);const v=prompt('盤點：'+p.name+' 目前庫存 '+p.stock+'，請輸入實際數量',p.stock);if(v===null)return;const n=parseInt(v,10);if(isNaN(n))return;p.stock=n;save();renderInv();}
 function addInbound(){const code=$('in_prod').value;const p=prodByCode(code);const qty=+$('in_qty').value||0;const cost=+$('in_cost').value||p.cost;if(!p||qty<=0){alert('請選商品並填數量');return;}p.stock=(p.stock||0)+qty;if(cost)p.cost=cost;S.invLog.push({kind:'in',code:code,qty:qty,price:cost,date:todayStr(),sup:$('in_sup').value.trim()});save();renderInv();alert('已入庫 '+qty+'，庫存 '+p.stock);}
 function addProduct(){const name=$('np_name').value.trim();if(!name){alert('請填商品名稱');return;}S.products.push({code:$('np_code').value.trim()||('P'+String(S.seq++)),name:name,sale:+$('np_sale').value||0,cost:+$('np_cost').value||0,stock:0,safe:+$('np_safe').value||2});save();fillSvcSelects();renderInv();alert('已新增商品（庫存 0）');}
@@ -539,13 +541,13 @@ function renderStats(){const m=$('statMonth').value||ym(todayStr());$('statMonth
   const catSum={nail:0,lash:0,facial:0,tattoo:0,prod:0,other:0};const svcSum={};let discSum=0;
   S.tx.forEach(t=>{if(t[0].slice(0,7)!==m||t[5]!==0)return;if(t[3]==='折扣'){discSum+=t[4];return;}const sv=svcByCode(t[2]);if(sv){catSum[sv.cat]=(catSum[sv.cat]||0)+t[4];svcSum[t[3]]=(svcSum[t[3]]||0)+t[4];}else if(prodByCode(t[2])){catSum.prod+=t[4];svcSum[t[3]]=(svcSum[t[3]]||0)+t[4];}else{catSum.other+=t[4];svcSum[t[3]]=(svcSum[t[3]]||0)+t[4];}});
   $('catStats').innerHTML=Object.keys(catSum).map(k=>'<div class="listitem">'+({nail:'美甲',lash:'美睫',facial:'美容',tattoo:'紋繡',prod:'產品',other:'其他'})[k]+'：'+money(catSum[k])+'</div>').join('')+(discSum?'<div class="listitem">折扣：'+money(discSum)+'</div>':'');
-  $('topSvc').innerHTML=Object.keys(svcSum).sort((a,b)=>svcSum[b]-svcSum[a]).slice(0,10).map(k=>'<div class="listitem">'+esc(k)+'：'+money(svcSum[k])+'</div>').join('')||'<p class="mut">本月無紀錄</p>';}
+  $('topSvc').innerHTML=Object.keys(svcSum).sort((a,b)=>svcSum[b]-svcSum[a]).slice(0,10).map(k=>'<div class="listitem">'+esc(k)+'：'+money(svcSum[k])+'</div>').join('')||'<p class="mut">本月無消費</p>';}
 function renderRemind(){const items=remindItems();
   $('remBirth').innerHTML=items.filter(x=>x.startsWith('生日')).map(x=>'<div class="warnbox">'+esc(x)+'</div>').join('')||'<p class="mut">未來 30 天沒有生日</p>';
   $('remVisit').innerHTML=items.filter(x=>x.startsWith('回訪')).map(x=>'<div class="warnbox">'+esc(x)+'</div>').join('')||'<p class="mut">沒有回訪提醒</p>';
   $('remPkg').innerHTML=items.filter(x=>x.startsWith('包堂')).map(x=>'<div class="warnbox">'+esc(x)+'</div>').join('')||'<p class="mut">沒有包堂到期提醒</p>';
   $('remStock').innerHTML=items.filter(x=>x.startsWith('低庫存')).map(x=>'<div class="warnbox">'+esc(x)+'</div>').join('')||'<p class="mut">沒有低庫存</p>';}
-function renderDataInfo(){$('dataInfo').textContent='客戶 '+S.customers.length+' 筆・交易紀錄 '+S.tx.length+' 筆・服務項目 '+S.services.length+' 項・商品 '+S.products.length+' 項・預約 '+S.appts.length+' 筆・包堂 '+S.pkgs.length+' 筆';}
+function renderDataInfo(){$('dataInfo').textContent='客戶 '+S.customers.length+' 筆・消費紀錄 '+S.tx.length+' 筆・項目 '+S.services.length+' 項・商品 '+S.products.length+' 項・預約 '+S.appts.length+' 筆・包堂 '+S.pkgs.length+' 筆';}
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);}
 function exportJSON(){download('kelly-beauty-backup-'+todayStr()+'.json',JSON.stringify(S));}
 function importJSON(){const f=$('importFile').files&&$('importFile').files[0];if(!f){alert('請先選備份檔案');return;}const r=new FileReader();r.onload=async()=>{try{const d=JSON.parse(r.result);if(!d.customers||!d.tx)throw 0;S=d;save();await flushSync();location.reload();}catch(e){alert('備份檔格式不正確');}};r.readAsText(f);}
