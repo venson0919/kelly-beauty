@@ -209,8 +209,6 @@ body.locked main,body.locked nav{display:none}
 
 <section id="tab-inv">
   <h2>進銷存</h2>
-  <div class="card"><h3>低庫存提醒</h3><div id="lowStock"></div></div>
-  <div class="card"><h3>商品庫存</h3><div id="invList"></div></div>
   <div class="card"><h3>進貨入庫</h3>
     <label>商品</label><select id="in_prod"></select>
     <label>數量</label><input id="in_qty" type="number" value="1">
@@ -224,6 +222,7 @@ body.locked main,body.locked nav{display:none}
     <input id="np_safe" type="number" placeholder="安全庫存（例：2）" value="2">
     <button class="btn" onclick="addProduct()">新增商品</button>
   </div>
+  <div class="card"><h3>商品庫存</h3><div id="invList"></div></div>
   <div class="card"><h3>進銷存報表（本月）</h3><div id="invReport"></div></div>
 </section>
 
@@ -521,8 +520,7 @@ function renderTopup(){const rows=S.customers.map(c=>({c:c,b:balance(c.id)})).fi
   $('pkgList').innerHTML=S.pkgs.length?S.pkgs.map(p=>'<div class="listitem">'+esc(custName(p.cid))+' — '+esc(p.svcName)+'：剩 '+p.left+' / '+p.total+' 堂，到期 '+esc(p.exp||'—')+'</div>').join(''):'<p class="mut">目前沒有包堂</p>';}
 function addTopup(){const cid=$('t_cust').value;const amt=+$('t_amt').value;if(!cid||!amt||amt<=0){alert('請選客戶並填儲值金額');return;}S.topups.push({cid:cid,amt:amt,date:todayStr(),note:'儲值'});save();renderTopup();custPickReset('t');alert('已儲值 '+money(amt));}
 function addPkg(){const cid=$('p_cust').value;const sv=svcByCode($('p_svc').value);const total=+$('p_total').value;if(!cid||!sv||!total){alert('請選客戶、項目並填堂數');return;}S.pkgs.push({cid:cid,code:sv.code,svcName:sv.name,total:total,left:total,exp:$('p_exp').value,price:+$('p_price').value||0});save();renderTopup();custPickReset('p');alert('已購買包堂');}
-function renderInv(){const low=S.products.filter(p=>p.stock<=p.safe);
-  $('lowStock').innerHTML=low.length?low.map(p=>'<div class="warnbox">'+esc(p.name)+'：剩 '+p.stock+'（安全庫存 '+p.safe+'）</div>').join(''):'<p class="mut">沒有低庫存商品</p>';
+function renderInv(){
   $('invList').innerHTML='<table><tr><th>商品</th><th>售價</th><th>進價</th><th>庫存</th><th></th></tr>'+S.products.map(p=>'<tr><td>'+esc(p.name)+'<br><span class="mut">'+esc(p.code)+'</span></td><td>'+money(p.sale)+'</td><td>'+money(p.cost)+'</td><td>'+p.stock+'</td><td><button class="btn2 small" onclick="adjustStock(\''+p.code+'\')">盤點</button></td></tr>').join('')+'</table>';
   const m=ym(todayStr());let cost=0,sale=0;S.invLog.forEach(l=>{if(l.date.slice(0,7)===m){if(l.kind==='in')cost+=l.qty*l.price;else sale+=l.qty*l.price;}});
   let prodSale=0;S.tx.forEach(t=>{if(t[0].slice(0,7)===m&&t[5]===0&&prodByCode(t[2]))prodSale+=t[4];});
