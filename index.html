@@ -110,7 +110,6 @@ body.locked main,body.locked nav{display:none}
     <option value="">全部類別</option><option value="A">一般客戶</option><option value="B">合約客戶</option>
     <option value="C">體驗客</option><option value="D">VIP客戶</option></select>
     <button class="btn2" onclick="showCustForm()">＋新增客戶</button></div>
-  <div class="card"><div id="custList"></div></div>
   <div class="card hidden" id="custFormCard"><h3 id="custFormTitle">新增客戶</h3>
     <input id="f_name" placeholder="姓名 *"><input id="f_tel" placeholder="手機" inputmode="tel">
     <label>生日</label><input id="f_birth" type="date">
@@ -122,6 +121,7 @@ body.locked main,body.locked nav{display:none}
     <textarea id="f_note" placeholder="備註" rows="2"></textarea>
     <div class="row"><button class="btn" onclick="saveCust()">儲存</button><button class="btn2" onclick="hideCustForm()">取消</button></div>
   </div>
+  <div class="card"><div id="custList"></div></div>
   <div class="card hidden" id="custDetail"></div>
 </section>
 
@@ -149,13 +149,13 @@ body.locked main,body.locked nav{display:none}
     <option value="">全部</option><option value="nail">美甲</option><option value="lash">美睫</option>
     <option value="facial">美容</option><option value="tattoo">紋繡</option></select>
     <button class="btn2" onclick="showSvcForm()">＋新增項目</button></div>
-  <div id="svcList"></div>
   <div class="card hidden" id="svcFormCard"><h3>新增 / 編輯服務</h3>
     <input id="s_name" placeholder="名稱"><input id="s_price" type="number" placeholder="價格">
     <input id="s_dur" type="number" placeholder="時長（分鐘）">
     <label>分類</label><select id="s_cat"><option value="nail">美甲</option><option value="lash">美睫</option><option value="facial">美容</option><option value="tattoo">紋繡</option></select>
     <div class="row"><button class="btn" onclick="saveSvc()">儲存</button><button class="btn2" onclick="hideSvcForm()">取消</button></div>
   </div>
+  <div id="svcList"></div>
 </section>
 
 <section id="tab-rec">
@@ -435,7 +435,7 @@ function addAppt(){const cid=$('a_cust').value;const sv=svcByCode($('a_svc').val
 function renderSvc(){const cat=$('svcCat').value;const list=S.services.filter(s=>!cat||s.cat===cat);
   $('svcList').innerHTML=['nail','lash','facial','tattoo'].filter(c=>!cat||c===cat).map(c=>{const items=list.filter(s=>s.cat===c);if(!items.length)return '';return '<div class="card"><h3>'+({nail:'美甲',lash:'美睫',facial:'美容',tattoo:'紋繡'})[c]+'</h3>'+items.map(s=>'<div class="listitem"><b>'+esc(s.name)+'</b>　'+money(s.price)+'　'+(s.dur||60)+' 分鐘<br><button class="btn2 small" onclick="editSvc(\''+s.code+'\')">編輯價格/時長</button></div>').join('')+'</div>';}).join('');}
 let editingSvc=null;
-function showSvcForm(){editingSvc=null;['s_name','s_price','s_dur'].forEach(id=>$(id).value='');$('svcFormCard').classList.remove('hidden');}
+function showSvcForm(){editingSvc=null;['s_name','s_price','s_dur'].forEach(id=>$(id).value='');$('svcFormCard').classList.remove('hidden');if($('svcFormCard').scrollIntoView)$('svcFormCard').scrollIntoView({behavior:'smooth'});}
 function hideSvcForm(){$('svcFormCard').classList.add('hidden');}
 function editSvc(code){const s=svcByCode(code);editingSvc=code;$('s_name').value=s.name;$('s_price').value=s.price;$('s_dur').value=s.dur||60;$('s_cat').value=s.cat;$('svcFormCard').classList.remove('hidden');}
 function saveSvc(){const name=$('s_name').value.trim();if(!name){alert('請填名稱');return;}const price=+$('s_price').value||0;const dur=+$('s_dur').value||60;const cat=$('s_cat').value;
