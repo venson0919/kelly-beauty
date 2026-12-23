@@ -234,15 +234,6 @@ body.locked main,body.locked nav{display:none}
     <div class="stat"><b id="stOut">$0</b><span>支出</span></div>
     <div class="stat"><b id="stNet">$0</b><span>淨收入</span></div>
   </div>
-  <div class="card"><h3>年營收</h3>
-    <label>年份</label><input id="statYear" type="number" min="2023" max="2100" onchange="renderStats()">
-    <div class="grid3">
-      <div class="stat"><b id="yIn">$0</b><span>年收入</span></div>
-      <div class="stat"><b id="yOut">$0</b><span>年支出</span></div>
-      <div class="stat"><b id="yNet">$0</b><span>年淨收入</span></div>
-    </div>
-    <div id="yearChart"></div>
-  </div>
   <div class="card"><h3>近 12 個月營收</h3><div id="chart"></div></div>
   <div class="card"><h3>本月依類別</h3><div id="catStats"></div></div>
   <div class="card"><h3>本月服務排行</h3><div id="topSvc"></div></div>
@@ -538,12 +529,9 @@ function adjustStock(code){const p=prodByCode(code);const v=prompt('盤點：'+p
 function addInbound(){const code=$('in_prod').value;const p=prodByCode(code);const qty=+$('in_qty').value||0;const cost=+$('in_cost').value||p.cost;if(!p||qty<=0){alert('請選商品並填數量');return;}p.stock=(p.stock||0)+qty;if(cost)p.cost=cost;S.invLog.push({kind:'in',code:code,qty:qty,price:cost,date:todayStr(),sup:$('in_sup').value.trim()});save();renderInv();alert('已入庫 '+qty+'，庫存 '+p.stock);}
 function addProduct(){const name=$('np_name').value.trim();if(!name){alert('請填商品名稱');return;}S.products.push({code:$('np_code').value.trim()||('P'+String(S.seq++)),name:name,sale:+$('np_sale').value||0,cost:+$('np_cost').value||0,stock:0,safe:+$('np_safe').value||2});save();fillSvcSelects();renderInv();alert('已新增商品（庫存 0）');}
 function renderStats(){const m=$('statMonth').value||ym(todayStr());$('statMonth').value=m;const s=monthSum(m);$('stIn').textContent=money(s.inn);$('stOut').textContent=money(s.out);$('stNet').textContent=money(s.inn-s.out);
-  const y=$('statYear').value||String(new Date().getFullYear());$('statYear').value=y;let yIn=0,yOut=0;S.tx.forEach(t=>{if(t[0].slice(0,4)===y){if(t[5]===0)yIn+=t[4];else yOut+=t[4];}});$('yIn').textContent=money(yIn);$('yOut').textContent=money(yOut);$('yNet').textContent=money(yIn-yOut);
-  const yMonths=[];for(let i=1;i<=12;i++)yMonths.push(y+'-'+String(i).padStart(2,'0'));const yVals=yMonths.map(x=>monthSum(x).inn);const yMx=Math.max.apply(null,yVals.concat([1]));
-  $('yearChart').innerHTML='<div class="bar">'+yMonths.map((x,i)=>'<div style="height:'+Math.round(yVals[i]/yMx*120)+'px"><span>'+(i+1)+'</span></div>').join('')+'</div><p class="mut" style="margin-top:22px">'+y+' 年各月收入：'+yMonths.map((x,i)=>(i+1)+'月 '+money(yVals[i])).join('、')+'</p>';
   const months=[];const now=new Date(m+'-01');for(let i=11;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'));}
-  const vals=months.map(x=>monthSum(x).inn);const mx=Math.max.apply(null,vals.concat([1]));
-  $('chart').innerHTML='<div class="bar">'+months.map((x,i)=>'<div style="height:'+Math.round(vals[i]/mx*120)+'px"><span>'+x.slice(5)+'</span></div>').join('')+'</div><p class="mut" style="margin-top:22px">近 12 個月收入：'+months.map((x,i)=>x.slice(5)+'月 '+money(vals[i])).join('、')+'</p>';
+  const vals=months.map(x=>monthSum(x).inn);const mx=Math.max.apply(null,vals.concat([1]));const yTotal=vals.reduce((a,b)=>a+b,0);
+  $('chart').innerHTML='<div class="bar">'+months.map((x,i)=>'<div style="height:'+Math.round(vals[i]/mx*120)+'px"><span>'+x.slice(5)+'</span></div>').join('')+'</div><p class="mut" style="margin-top:22px">近 12 個月收入：'+months.map((x,i)=>x.slice(5)+'月 '+money(vals[i])).join('、')+'</p><p><b>年營收總計 '+money(yTotal)+'</b></p>';
   const catSum={nail:0,lash:0,facial:0,tattoo:0,prod:0,other:0};const svcSum={};let discSum=0;
   S.tx.forEach(t=>{if(t[0].slice(0,7)!==m||t[5]!==0)return;if(t[3]==='折扣'){discSum+=t[4];return;}const sv=svcByCode(t[2]);if(sv){catSum[sv.cat]=(catSum[sv.cat]||0)+t[4];svcSum[t[3]]=(svcSum[t[3]]||0)+t[4];}else if(prodByCode(t[2])){catSum.prod+=t[4];svcSum[t[3]]=(svcSum[t[3]]||0)+t[4];}else{catSum.other+=t[4];svcSum[t[3]]=(svcSum[t[3]]||0)+t[4];}});
   $('catStats').innerHTML=Object.keys(catSum).map(k=>'<div class="listitem">'+({nail:'美甲',lash:'美睫',facial:'美容',tattoo:'紋繡',prod:'產品',other:'其他'})[k]+'：'+money(catSum[k])+'</div>').join('')+(discSum?'<div class="listitem">折扣：'+money(discSum)+'</div>':'');
